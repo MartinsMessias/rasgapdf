@@ -1,6 +1,6 @@
 {
   "name": "rasgapdf",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Ultra-fast 2D spatial PDF parser powered by pure Rust — extract exact [x0, y0, x1, y1] bounding boxes, text blocks, tables, images & vector paths in milliseconds for RAG & LLMs",
   "main": "index.js",
   "files": [
@@ -41,6 +41,6 @@
   "author": "Messias Martins",
   "license": "AGPL-3.0-or-later",
   "dependencies": {
-    "koffi": "^3.3.4"
+    "koffi": "^3.5.1"
   }
 }
