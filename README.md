@@ -121,6 +121,8 @@ cargo build --release
 ./target/release/rasgapdf sample.pdf --reading-order natural   # default: Recursive XY-Cut multi-column
 ./target/release/rasgapdf sample.pdf --apply-rotation         # normalize coordinates to rotated viewport
 ./target/release/rasgapdf sample.pdf -o structured.json
+./target/release/rasgapdf sample.pdf --markdown          # reconstructed tables + text as Markdown
+./target/release/rasgapdf sample.pdf -m -o sample.md     # same, short flag, to a file
 
 # 🤖 Built-in Model Context Protocol (MCP) Server for AI Assistants
 ./target/release/rasgapdf mcp

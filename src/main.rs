@@ -1,6 +1,7 @@
 use clap::{Parser, ValueEnum};
 use rasgapdf::{
-    extract_images, parse_file, parse_raw_file, write_images_to_dir, write_manifest, ParserOptions,
+    document_to_markdown, extract_images, parse_file, parse_raw_file, raw_document_to_markdown,
+    write_images_to_dir, write_manifest, ParserOptions,
 };
 use std::fs::File;
 use std::io::Write;
@@ -11,6 +12,7 @@ pub enum OutputFormat {
     Text,
     Csv,
     Tsv,
+    Markdown,
 }
 
 #[derive(Parser, Debug)]
@@ -42,9 +44,13 @@ struct Cli {
     #[arg(short, long, default_value_t = false)]
     raw: bool,
 
-    /// Formato de saída: json, text, csv, tsv (padrão: json)
+    /// Formato de saída: json, text, csv, tsv, markdown (padrão: json)
     #[arg(short, long, value_enum, default_value_t = OutputFormat::Json)]
     format: OutputFormat,
+
+    /// Saída em Markdown: tabelas reconstruídas e blocos de texto (equivale a --format markdown)
+    #[arg(short, long, default_value_t = false)]
+    markdown: bool,
 
     /// Arquivo de saída para salvar o resultado (padrão: stdout)
     #[arg(short, long, value_name = "OUTPUT_FILE")]
@@ -103,7 +109,10 @@ fn exit_with_parse_error(context: &str, err: &dyn std::fmt::Display) -> ! {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args = Cli::parse();
+    let mut args = Cli::parse();
+    if args.markdown {
+        args.format = OutputFormat::Markdown;
+    }
 
     if args.mcp || args.input.as_deref() == Some("mcp") {
         if let Err(e) = rasgapdf::mcp::run_mcp_server() {
@@ -161,6 +170,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 out
             }
+            OutputFormat::Markdown => raw_document_to_markdown(&raw_doc),
             OutputFormat::Tsv => {
                 let mut out = String::from("page\tx0\ty0\tx1\ty1\tfont_size\tfont_name\ttext\n");
                 for s in &raw_doc.spans {
@@ -307,6 +317,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 out
             }
+            OutputFormat::Markdown => document_to_markdown(&doc),
             OutputFormat::Csv | OutputFormat::Tsv => {
                 eprintln!("⚠️ Formatos CSV e TSV diretos são recomendados no modo `--raw`. Alternando para listagem plana...");
                 let raw_doc = parse_raw_file(input_path).map_err(|e| e.to_string())?;
