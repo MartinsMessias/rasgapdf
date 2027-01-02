@@ -1,0 +1,12 @@
+{
+    "name": "martinsmessias/rasgapdf",
+    "description": "PHP FFI binding for RasgaPDF, the pure-Rust spatial PDF parser",
+    "license": "AGPL-3.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "ext-ffi": "*"
+    },
+    "autoload": {
+        "classmap": ["RasgaPdf.php"]
+    }
+}

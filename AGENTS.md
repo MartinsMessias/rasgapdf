@@ -55,7 +55,9 @@ rasgapdf/
 │   ├── python/             # PyPI package (rasgapdf) + LangChain & LlamaIndex integrations
 │   ├── nodejs/             # npm package (rasgapdf) powered by koffi
 │   ├── csharp/             # NuGet package (RasgaPdf) for .NET 8
-│   └── go/                 # Go module with cgo bindings
+│   ├── go/                 # Go module with cgo bindings
+│   ├── php/                # PHP FFI binding (ext-ffi over the C-ABI)
+│   └── ruby/               # Ruby FFI binding (ffi gem over the C-ABI)
 ├── space_hf/               # Interactive WebAssembly visualizer & Hugging Face Space
 ├── docs/                   # GitHub Pages web app & Diátaxis documentation
 ├── tests/
