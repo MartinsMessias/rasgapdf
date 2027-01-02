@@ -1,10 +1,10 @@
 [package]
 name = "rasgapdf"
-version = "0.4.4"
+version = "0.4.5"
 edition = "2021"
 rust-version = "1.80.0"
 authors = ["Messias Martins"]
-description = "Blazing-fast spatial 2D PDF parser in pure Rust with multi-language bindings (Python, Node.js, Go, C#) for RAG, LLMs, bounding boxes, and table extraction"
+description = "Blazing-fast spatial 2D PDF parser in pure Rust with multi-language bindings (Python, Node.js, Go, C#, PHP, Ruby) for RAG, LLMs, bounding boxes, and table extraction"
 license = "AGPL-3.0-or-later"
 readme = "README.md"
 homepage = "https://martinsmessias.github.io/rasgapdf/"
